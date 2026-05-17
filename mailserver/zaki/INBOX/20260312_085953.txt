@@ -1,0 +1,10 @@
+From: alice@local
+To: zaki@local
+Date: Thu, 12 Mar 2026 08:59:53 +0100
+Subject: Test Email
+
+From: alice@local
+To: zaki@local
+Subject: Message trois
+
+Bonjour Zaki, ceci est le message 3.

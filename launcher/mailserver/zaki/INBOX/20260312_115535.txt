@@ -1,0 +1,10 @@
+From: alice@local
+To: zaki@local
+Date: Thu, 12 Mar 2026 11:55:35 +0100
+Subject: (no subject)
+
+From: alice@local
+To: zaki@local
+Subject: Bonjour Zaki
+
+Salut Zaki, ceci est le message 1.

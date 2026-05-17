@@ -1,0 +1,8 @@
+From: alice@test.com
+To: bob@test.com
+Date: Sun, 08 Mar 2026 13:16:15 +0100
+Subject: Test Email
+
+Subject: Test
+Bonjour Bob
+Ceci est un email de test

@@ -1,0 +1,12 @@
+From: zaki@example.com
+To: bob@example.com
+Date: Sat, 28 Mar 2026 17:53:17 +0100
+Subject: (no subject)
+
+Subject: Bonjour Bob
+From: zaki@example.com
+To: bob@example.com
+Bonjour Bob,
+Comment vas-tu ? Je t'envoie ce message pour tester le serveur SMTP.
+� bient�t,
+Zaki

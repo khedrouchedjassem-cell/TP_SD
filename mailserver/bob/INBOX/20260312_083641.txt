@@ -1,0 +1,10 @@
+From: alice@local
+To: bob@local
+Date: Thu, 12 Mar 2026 08:36:41 +0100
+Subject: Test Email
+
+From: alice@local
+To: bob@local
+Subject: Test IMAP
+
+Bonjour Bob, ceci est un test.

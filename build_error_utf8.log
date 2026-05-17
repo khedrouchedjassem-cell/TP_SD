@@ -1,0 +1,93 @@
+﻿mvn : WARNING: A 
+terminally deprecated 
+method in 
+sun.misc.Unsafe has 
+been called
+At line:1 char:1
++ mvn compile -pl 
+pop3-server 
+-DskipTests > 
+build_error.log 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (WARNING: A te   
+ rm...has been call    
+ed:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+WARNING: sun.misc.Unsaf
+e::staticFieldBase has 
+been called by com.goog
+le.inject.internal.aop.
+HiddenClassDefiner (fil
+e:/C:/Users/timgad%20in
+fo/Desktop/maven-mvnd-1
+.0.3-windows-amd64/mave
+n-mvnd-1.0.3-windows-am
+d64/mvn/lib/guice-5.1.0
+-classes.jar)
+WARNING: Please 
+consider reporting 
+this to the 
+maintainers of class co
+m.google.inject.interna
+l.aop.HiddenClassDefine
+r
+WARNING: sun.misc.Unsaf
+e::staticFieldBase 
+will be removed in a 
+future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< org.example:pop3-server >-----------------------
+[INFO] Building pop3-server 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ pop3-server ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ pop3-server ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug target 22] to target\classes
+[INFO] -------------------------------------------------------------
+[WARNING] COMPILATION WARNING : 
+[INFO] -------------------------------------------------------------
+[WARNING] location of system modules is not set in conjunction with -source 22
+  not setting the location of system modules may lead to class files that cannot run on JDK 22
+    --release 22 is recommended instead of -source 22 -target 22 because it sets the location of system modules automatically
+[INFO] 1 warning
+[INFO] -------------------------------------------------------------
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/timgad info/Desktop/Partie01-02/pop3-server/src/main/java/org/example/Pop3ServerGUI.java:[376,13] implicitly declared classes are not supported in -source 22
+  (use -source 25 or higher to enable implicitly declared classes)
+[ERROR] /C:/Users/timgad info/Desktop/Partie01-02/pop3-server/src/main/java/org/example/Pop3ServerGUI.java:[383,1] class, interface, enum, or record expected
+[ERROR] /C:/Users/timgad info/Desktop/Partie01-02/pop3-server/src/main/java/org/example/Pop3ServerGUI.java:[1,1] compact source file should not have package declaration
+[INFO] 3 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.115 s
+[INFO] Finished at: 2026-03-30T11:01:41+02:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project pop3-server: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/timgad info/Desktop/Partie01-02/pop3-server/src/main/java/org/example/Pop3ServerGUI.java:[376,13] implicitly declared classes are not supported in -source 22
+[ERROR]   (use -source 25 or higher to enable implicitly declared classes)
+[ERROR] /C:/Users/timgad info/Desktop/Partie01-02/pop3-server/src/main/java/org/example/Pop3ServerGUI.java:[383,1] class, interface, enum, or record expected
+[ERROR] /C:/Users/timgad info/Desktop/Partie01-02/pop3-server/src/main/java/org/example/Pop3ServerGUI.java:[1,1] compact source file should not have package declaration
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

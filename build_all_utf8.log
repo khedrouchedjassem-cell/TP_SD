@@ -1,0 +1,285 @@
+﻿mvn : WARNING: A 
+terminally deprecated 
+method in 
+sun.misc.Unsafe has 
+been called
+At line:1 char:1
++ mvn clean install 
+-DskipTests > 
+build_all.log 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (WARNING: A te   
+ rm...has been call    
+ed:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+WARNING: sun.misc.Unsaf
+e::staticFieldBase has 
+been called by com.goog
+le.inject.internal.aop.
+HiddenClassDefiner (fil
+e:/C:/Users/timgad%20in
+fo/Desktop/maven-mvnd-1
+.0.3-windows-amd64/mave
+n-mvnd-1.0.3-windows-am
+d64/mvn/lib/guice-5.1.0
+-classes.jar)
+WARNING: Please 
+consider reporting 
+this to the 
+maintainers of class co
+m.google.inject.interna
+l.aop.HiddenClassDefine
+r
+WARNING: sun.misc.Unsaf
+e::staticFieldBase 
+will be removed in a 
+future release
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Messagerie                                                         [pom]
+[INFO] rest-api                                                           [jar]
+[INFO] smtp-server                                                        [jar]
+[INFO] pop3-server                                                        [jar]
+[INFO] imap-server                                                        [jar]
+[INFO] launcher                                                           [jar]
+[INFO] auth-server                                                        [jar]
+[INFO] 
+[INFO] -----------------------< org.example:Messagerie >-----------------------
+[INFO] Building Messagerie 1.0-SNAPSHOT                                   [1/7]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ Messagerie ---
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ Messagerie ---
+[INFO] Installing C:\Users\timgad info\Desktop\Partie01-02\pom.xml to C:\Users\timgad info\.m2\repository\org\example\Messagerie\1.0-SNAPSHOT\Messagerie-1.0-SNAPSHOT.pom
+[INFO] 
+[INFO] ------------------------< org.example:rest-api >------------------------
+[INFO] Building rest-api 1.0-SNAPSHOT                                     [2/7]
+[INFO]   from rest-api\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ rest-api ---
+[INFO] Deleting C:\Users\timgad info\Desktop\Partie01-02\rest-api\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ rest-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ rest-api ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [debug target 22] to target\classes
+[WARNING] location of system modules is not set in conjunction with -source 22
+  not setting the location of system modules may lead to class files that cannot run on JDK 22
+    --release 22 is recommended instead of -source 22 -target 22 because it sets the location of system modules automatically
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ rest-api ---
+[INFO] skip non existing resourceDirectory C:\Users\timgad info\Desktop\Partie01-02\rest-api\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ rest-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ rest-api ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ rest-api ---
+[INFO] Building jar: C:\Users\timgad info\Desktop\Partie01-02\rest-api\target\rest-api-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ rest-api ---
+[INFO] Installing C:\Users\timgad info\Desktop\Partie01-02\rest-api\pom.xml to C:\Users\timgad info\.m2\repository\org\example\rest-api\1.0-SNAPSHOT\rest-api-1.0-SNAPSHOT.pom
+[INFO] Installing C:\Users\timgad info\Desktop\Partie01-02\rest-api\target\rest-api-1.0-SNAPSHOT.jar to C:\Users\timgad info\.m2\repository\org\example\rest-api\1.0-SNAPSHOT\rest-api-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------------------< org.example:smtp-server >-----------------------
+[INFO] Building smtp-server 1.0-SNAPSHOT                                  [3/7]
+[INFO]   from smtp-server\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ smtp-server ---
+[INFO] Deleting C:\Users\timgad info\Desktop\Partie01-02\smtp-server\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ smtp-server ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ smtp-server ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug target 22] to target\classes
+[WARNING] location of system modules is not set in conjunction with -source 22
+  not setting the location of system modules may lead to class files that cannot run on JDK 22
+    --release 22 is recommended instead of -source 22 -target 22 because it sets the location of system modules automatically
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ smtp-server ---
+[INFO] skip non existing resourceDirectory C:\Users\timgad info\Desktop\Partie01-02\smtp-server\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ smtp-server ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ smtp-server ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ smtp-server ---
+[INFO] Building jar: C:\Users\timgad info\Desktop\Partie01-02\smtp-server\target\smtp-server-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ smtp-server ---
+[INFO] Installing C:\Users\timgad info\Desktop\Partie01-02\smtp-server\pom.xml to C:\Users\timgad info\.m2\repository\org\example\smtp-server\1.0-SNAPSHOT\smtp-server-1.0-SNAPSHOT.pom
+[INFO] Installing C:\Users\timgad info\Desktop\Partie01-02\smtp-server\target\smtp-server-1.0-SNAPSHOT.jar to C:\Users\timgad info\.m2\repository\org\example\smtp-server\1.0-SNAPSHOT\smtp-server-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------------------< org.example:pop3-server >-----------------------
+[INFO] Building pop3-server 1.0-SNAPSHOT                                  [4/7]
+[INFO]   from pop3-server\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ pop3-server ---
+[INFO] Deleting C:\Users\timgad info\Desktop\Partie01-02\pop3-server\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ pop3-server ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ pop3-server ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug target 22] to target\classes
+[WARNING] location of system modules is not set in conjunction with -source 22
+  not setting the location of system modules may lead to class files that cannot run on JDK 22
+    --release 22 is recommended instead of -source 22 -target 22 because it sets the location of system modules automatically
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ pop3-server ---
+[INFO] skip non existing resourceDirectory C:\Users\timgad info\Desktop\Partie01-02\pop3-server\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ pop3-server ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ pop3-server ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ pop3-server ---
+[INFO] Building jar: C:\Users\timgad info\Desktop\Partie01-02\pop3-server\target\pop3-server-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ pop3-server ---
+[INFO] Installing C:\Users\timgad info\Desktop\Partie01-02\pop3-server\pom.xml to C:\Users\timgad info\.m2\repository\org\example\pop3-server\1.0-SNAPSHOT\pop3-server-1.0-SNAPSHOT.pom
+[INFO] Installing C:\Users\timgad info\Desktop\Partie01-02\pop3-server\target\pop3-server-1.0-SNAPSHOT.jar to C:\Users\timgad info\.m2\repository\org\example\pop3-server\1.0-SNAPSHOT\pop3-server-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------------------< org.example:imap-server >-----------------------
+[INFO] Building imap-server 1.0-SNAPSHOT                                  [5/7]
+[INFO]   from imap-server\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ imap-server ---
+[INFO] Deleting C:\Users\timgad info\Desktop\Partie01-02\imap-server\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ imap-server ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ imap-server ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug target 22] to target\classes
+[WARNING] location of system modules is not set in conjunction with -source 22
+  not setting the location of system modules may lead to class files that cannot run on JDK 22
+    --release 22 is recommended instead of -source 22 -target 22 because it sets the location of system modules automatically
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ imap-server ---
+[INFO] skip non existing resourceDirectory C:\Users\timgad info\Desktop\Partie01-02\imap-server\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ imap-server ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ imap-server ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ imap-server ---
+[INFO] Building jar: C:\Users\timgad info\Desktop\Partie01-02\imap-server\target\imap-server-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ imap-server ---
+[INFO] Installing C:\Users\timgad info\Desktop\Partie01-02\imap-server\pom.xml to C:\Users\timgad info\.m2\repository\org\example\imap-server\1.0-SNAPSHOT\imap-server-1.0-SNAPSHOT.pom
+[INFO] Installing C:\Users\timgad info\Desktop\Partie01-02\imap-server\target\imap-server-1.0-SNAPSHOT.jar to C:\Users\timgad info\.m2\repository\org\example\imap-server\1.0-SNAPSHOT\imap-server-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------------< org.example:launcher >------------------------
+[INFO] Building launcher 1.0-SNAPSHOT                                     [6/7]
+[INFO]   from launcher\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ launcher ---
+[INFO] Deleting C:\Users\timgad info\Desktop\Partie01-02\launcher\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ launcher ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ launcher ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug target 22] to target\classes
+[WARNING] location of system modules is not set in conjunction with -source 22
+  not setting the location of system modules may lead to class files that cannot run on JDK 22
+    --release 22 is recommended instead of -source 22 -target 22 because it sets the location of system modules automatically
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ launcher ---
+[INFO] skip non existing resourceDirectory C:\Users\timgad info\Desktop\Partie01-02\launcher\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ launcher ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ launcher ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ launcher ---
+[INFO] Building jar: C:\Users\timgad info\Desktop\Partie01-02\launcher\target\launcher-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ launcher ---
+[INFO] Installing C:\Users\timgad info\Desktop\Partie01-02\launcher\pom.xml to C:\Users\timgad info\.m2\repository\org\example\launcher\1.0-SNAPSHOT\launcher-1.0-SNAPSHOT.pom
+[INFO] Installing C:\Users\timgad info\Desktop\Partie01-02\launcher\target\launcher-1.0-SNAPSHOT.jar to C:\Users\timgad info\.m2\repository\org\example\launcher\1.0-SNAPSHOT\launcher-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------------------< org.example:auth-server >-----------------------
+[INFO] Building auth-server 1.0-SNAPSHOT                                  [7/7]
+[INFO]   from auth-server\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ auth-server ---
+[INFO] Deleting C:\Users\timgad info\Desktop\Partie01-02\auth-server\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ auth-server ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ auth-server ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 9 source files with javac [debug target 22] to target\classes
+[WARNING] location of system modules is not set in conjunction with -source 22
+  not setting the location of system modules may lead to class files that cannot run on JDK 22
+    --release 22 is recommended instead of -source 22 -target 22 because it sets the location of system modules automatically
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ auth-server ---
+[INFO] skip non existing resourceDirectory C:\Users\timgad info\Desktop\Partie01-02\auth-server\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ auth-server ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ auth-server ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ auth-server ---
+[INFO] Building jar: C:\Users\timgad info\Desktop\Partie01-02\auth-server\target\auth-server-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ auth-server ---
+[INFO] Installing C:\Users\timgad info\Desktop\Partie01-02\auth-server\pom.xml to C:\Users\timgad info\.m2\repository\org\example\auth-server\1.0-SNAPSHOT\auth-server-1.0-SNAPSHOT.pom
+[INFO] Installing C:\Users\timgad info\Desktop\Partie01-02\auth-server\target\auth-server-1.0-SNAPSHOT.jar to C:\Users\timgad info\.m2\repository\org\example\auth-server\1.0-SNAPSHOT\auth-server-1.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Messagerie 1.0-SNAPSHOT:
+[INFO] 
+[INFO] Messagerie ......................................... SUCCESS [  0.375 s]
+[INFO] rest-api ........................................... SUCCESS [  1.939 s]
+[INFO] smtp-server ........................................ SUCCESS [  0.592 s]
+[INFO] pop3-server ........................................ SUCCESS [  0.273 s]
+[INFO] imap-server ........................................ SUCCESS [  0.265 s]
+[INFO] launcher ........................................... SUCCESS [  0.156 s]
+[INFO] auth-server ........................................ SUCCESS [  0.350 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.094 s
+[INFO] Finished at: 2026-03-30T11:02:35+02:00
+[INFO] ------------------------------------------------------------------------

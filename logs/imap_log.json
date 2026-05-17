@@ -1,0 +1,40 @@
+{"timestamp":"2026-03-30 12:03:39","level":"INFO","server":"IMAP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session IMAP démarrée ==="}
+{"timestamp":"2026-03-30 12:07:26","level":"INFO","server":"IMAP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session IMAP démarrée ==="}
+{"timestamp":"2026-03-30 12:12:00","level":"INFO","server":"IMAP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session IMAP démarrée ==="}
+{"timestamp":"2026-03-30 12:17:23","level":"INFO","server":"IMAP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session IMAP démarrée ==="}
+{"timestamp":"2026-03-30 12:37:14","level":"INFO","server":"IMAP","client_ip":"0.0.0.0","username":"","message":"Serveur IMAP démarré sur le port 1430"}
+{"timestamp":"2026-04-09 10:46:07","level":"INFO","server":"IMAP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session IMAP démarrée ==="}
+{"timestamp":"2026-04-09 11:32:09","level":"INFO","server":"IMAP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session IMAP démarrée ==="}
+{"timestamp":"2026-05-08 01:44:40","level":"INFO","server":"IMAP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session IMAP démarrée ==="}
+{"timestamp":"2026-05-08 02:00:23","level":"INFO","server":"IMAP","client_ip":"0.0.0.0","username":"","message":"Serveur IMAP démarré sur le port 1430"}
+{"timestamp":"2026-05-08 02:00:36","level":"INFO","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-05-08 02:00:36","level":"SERVER","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"* OK IMAP4rev1 Server Ready"}
+{"timestamp":"2026-05-08 02:01:05","level":"CLIENT","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"telnet localhost 1430"}
+{"timestamp":"2026-05-08 02:01:05","level":"SERVER","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"telnet BAD Unknown command"}
+{"timestamp":"2026-05-08 02:01:05","level":"CLIENT","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"A001 LOGIN bob secret456 "}
+{"timestamp":"2026-05-08 02:01:05","level":"AUTH","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"AUTH OK (REST)"}
+{"timestamp":"2026-05-08 02:01:05","level":"SERVER","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"A001 OK LOGIN completed"}
+{"timestamp":"2026-05-08 02:01:05","level":"CLIENT","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"A002 SELECT INBOX"}
+{"timestamp":"2026-05-08 02:01:05","level":"SERVER","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"* 1 EXISTS"}
+{"timestamp":"2026-05-08 02:01:05","level":"SERVER","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"* 0 RECENT"}
+{"timestamp":"2026-05-08 02:01:05","level":"SERVER","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"A002 OK [READ-WRITE] SELECT completed"}
+{"timestamp":"2026-05-08 02:01:05","level":"INFO","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"SELECT INBOX (1 messages)"}
+{"timestamp":"2026-05-08 02:01:05","level":"CLIENT","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"A003 FETCH 1 BODY[]"}
+{"timestamp":"2026-05-08 02:01:05","level":"SERVER","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"* 1 FETCH (BODY[] {140}From: aliceTo: bobSubject: Test MySQLDate: Fri, 08 May 2026 01:55:35 +0000Subject: Test MySQLMessage de test stocke en base. )"}
+{"timestamp":"2026-05-08 02:01:05","level":"FETCH","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"FETCH 1"}
+{"timestamp":"2026-05-08 02:01:05","level":"SERVER","server":"IMAP","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"A003 OK FETCH completed"}
+{"timestamp":"2026-05-08 04:25:29","level":"INFO","server":"IMAP","client_ip":"127.0.0.1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-05-08 04:25:29","level":"SERVER","server":"IMAP","client_ip":"127.0.0.1","username":"","message":"* OK IMAP4rev1 Server Ready"}
+{"timestamp":"2026-05-08 04:25:29","level":"CLIENT","server":"IMAP","client_ip":"127.0.0.1","username":"","message":"A1 LOGIN bob secret456"}
+{"timestamp":"2026-05-08 04:25:29","level":"AUTH","server":"IMAP","client_ip":"127.0.0.1","username":"bob","message":"AUTH OK (REST)"}
+{"timestamp":"2026-05-08 04:25:29","level":"SERVER","server":"IMAP","client_ip":"127.0.0.1","username":"bob","message":"A1 OK LOGIN completed"}
+{"timestamp":"2026-05-08 04:25:29","level":"CLIENT","server":"IMAP","client_ip":"127.0.0.1","username":"bob","message":"A2 SELECT INBOX"}
+{"timestamp":"2026-05-08 04:25:29","level":"SERVER","server":"IMAP","client_ip":"127.0.0.1","username":"bob","message":"* 0 EXISTS"}
+{"timestamp":"2026-05-08 04:25:29","level":"SERVER","server":"IMAP","client_ip":"127.0.0.1","username":"bob","message":"* 0 RECENT"}
+{"timestamp":"2026-05-08 04:25:29","level":"SERVER","server":"IMAP","client_ip":"127.0.0.1","username":"bob","message":"A2 OK [READ-WRITE] SELECT completed"}
+{"timestamp":"2026-05-08 04:25:29","level":"INFO","server":"IMAP","client_ip":"127.0.0.1","username":"bob","message":"SELECT INBOX (0 messages)"}
+{"timestamp":"2026-05-08 04:25:29","level":"CLIENT","server":"IMAP","client_ip":"127.0.0.1","username":"bob","message":"A3 LOGOUT"}
+{"timestamp":"2026-05-08 04:25:29","level":"SERVER","server":"IMAP","client_ip":"127.0.0.1","username":"bob","message":"* BYE IMAP4rev1 Server logging out"}
+{"timestamp":"2026-05-08 04:25:29","level":"SERVER","server":"IMAP","client_ip":"127.0.0.1","username":"bob","message":"A3 OK LOGOUT completed"}
+{"timestamp":"2026-05-08 04:25:29","level":"INFO","server":"IMAP","client_ip":"127.0.0.1","username":"bob","message":"LOGOUT"}
+{"timestamp":"2026-05-08 04:25:29","level":"INFO","server":"IMAP","client_ip":"127.0.0.1","username":"bob","message":"Déconnexion"}

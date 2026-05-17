@@ -1,0 +1,8 @@
+From: bob@localhost
+To: alice@localhost
+Date: Sat, 28 Mar 2026 23:50:31 +0100
+Subject: (no subject)
+
+Subject: Test RMI
+Bonjour Alice,
+Ceci est un test avec RMI.

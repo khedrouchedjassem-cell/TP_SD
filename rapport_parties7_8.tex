@@ -1,0 +1,458 @@
+
+% ============================================================
+% PARTIE 7 : CLIENTS DE MESSAGERIE
+% ============================================================
+
+\newpage
+\section{Partie 7 : Développement de Clients de Messagerie}
+
+\subsection{Introduction}
+
+Cette septième partie présente le client de messagerie graphique \texttt{MailClientGUI} développé en Swing. Ce client utilise le \texttt{RestApiClient} (HTTP/JSON) pour l'authentification via l'API REST, et des connexions socket TCP directes vers les serveurs POP3 (port 110) et IMAP (port 1430) pour les consultations.
+
+\subsection{Architecture du client}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|p{4cm}|p{5.5cm}|}
+        \hline
+        \textbf{Bouton} & \textbf{Transport} & \textbf{Commandes envoyees} \\
+        \hline
+        Login  & HTTP $\rightarrow$ REST :8080 & POST /api/auth/login \\
+        POP3   & Socket TCP $\rightarrow$ :110 & USER, PASS, STAT, QUIT \\
+        IMAP   & Socket TCP $\rightarrow$ :1430 & A1 LOGIN, A2 SELECT INBOX, A3 LOGOUT \\
+        SMTP   & -- & Affiche instructions Telnet (JOptionPane) \\
+        Logout & Local & Reinitialise la session \\
+        \hline
+    \end{tabular}
+    \caption{Fonctionnalites implementees dans \texttt{MailClientGUI}}
+    \label{tab:client_features}
+\end{table}
+
+\subsection{Tests des clients avec Différents Scénarios}
+
+\subsubsection{Scénario 1 : Authentification via REST et activation des services}
+
+\textbf{Objectif :} Vérifier que le client authentifie l'utilisateur via l'API REST et active les boutons de service.
+
+\begin{lstlisting}[caption=Appel REST lors du login (RestApiClient.java)]
+boolean ok = RestApiClient.authenticate(user, pass);
+// POST http://localhost:8080/api/auth/login
+// {"username":"bob","password":"1234"}
+// --> {"success": true}
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{web1.png}
+    \caption{Interface MailClientGUI -- formulaire de connexion}
+    \label{fig:client_login_form}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{web2.png}
+    \caption{Connexion reussie -- statut vert, boutons POP3/IMAP/SMTP actives}
+    \label{fig:client_login_ok}
+\end{figure}
+
+\textbf{Résultat :} Le statut affiche \texttt{Connecté en tant que : bob}. Les boutons POP3, IMAP, SMTP et Logout sont activés.
+
+\subsubsection{Scénario 2 : Consultation POP3 (STAT)}
+
+\textbf{Objectif :} Vérifier que le client se connecte au serveur POP3 (port 110), s'authentifie et affiche les statistiques de la boîte.
+
+\begin{lstlisting}[caption=Dialogue POP3 (extrait MailClientGUI.java)]
+Socket s = new Socket("localhost", 110);
+out.println("USER " + loggedUser);
+out.println("PASS " + loggedPass);
+// +OK Password accepted
+out.println("STAT");
+// +OK 2 1024
+out.println("QUIT");
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{web4.png}
+    \caption{Dialog POP3 -- STAT : nombre et taille des messages}
+    \label{fig:client_pop3}
+\end{figure}
+
+\begin{lstlisting}[caption=Reponse POP3 affichee dans la fenetre]
++OK POP3 server ready
+USER bob
++OK User accepted
+PASS ******
++OK Password accepted
+STAT
++OK 2 1024
+QUIT
++OK POP3 server signing off
+\end{lstlisting}
+
+\textbf{Résultat :} Le nombre de messages (2) et la taille totale (1024 octets) sont affichés dans la fenêtre de dialogue.
+
+\subsubsection{Scénario 3 : Consultation IMAP (SELECT INBOX)}
+
+\textbf{Objectif :} Vérifier que le client se connecte au serveur IMAP (port 1430), s'authentifie et sélectionne la boîte INBOX.
+
+\begin{lstlisting}[caption=Dialogue IMAP (extrait MailClientGUI.java)]
+Socket s = new Socket("localhost", 1430);
+// * OK IMAP4rev1 Service Ready
+out.println("A1 LOGIN " + loggedUser + " " + loggedPass);
+// A1 OK LOGIN completed
+out.println("A2 SELECT INBOX");
+// * 2 EXISTS / * 0 RECENT / A2 OK ...
+out.println("A3 LOGOUT");
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{web5.png}
+    \caption{Dialog IMAP -- SELECT INBOX reussi, messages EXISTS affiches}
+    \label{fig:client_imap}
+\end{figure}
+
+\begin{lstlisting}[caption=Reponse IMAP affichee dans la fenetre]
+* OK IMAP4rev1 Service Ready
+A1 LOGIN bob ******
+A1 OK LOGIN completed
+A2 SELECT INBOX
+* 2 EXISTS
+* 0 RECENT
+A2 OK [READ-WRITE] SELECT completed
+* BYE IMAP4rev1 Server logging out
+\end{lstlisting}
+
+\textbf{Résultat :} La boîte INBOX est sélectionnée. Le nombre de messages (2 EXISTS) est affiché dans la fenêtre.
+
+\subsubsection{Scénario 4 : Erreur d'authentification}
+
+\textbf{Objectif :} Utiliser un mot de passe incorrect et vérifier la gestion d'erreur côté client.
+
+\begin{lstlisting}[caption=Gestion de l'echec d'authentification (MailClientGUI.java)]
+if (RestApiClient.authenticate(user, pass)) {
+    // Acces autorise
+} else {
+    statusLabel.setText("Authentification echouee");
+    JOptionPane.showMessageDialog(this,
+        "Identifiants incorrects.", "Erreur",
+        JOptionPane.ERROR_MESSAGE);
+}
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{web3.png}
+    \caption{Authentification invalide -- message d'erreur, boutons restes desactives}
+    \label{fig:client_auth_fail}
+\end{figure}
+
+\textbf{Résultat :} Le message \texttt{Identifiants incorrects} est affiché. Les boutons restent désactivés.
+
+\subsubsection{Scénario 5 : Serveur indisponible}
+
+\textbf{Objectif :} Arrêter le serveur REST ou POP3/IMAP et vérifier la gestion des exceptions réseau.
+
+\begin{lstlisting}[caption=Capture d'exception REST (RestApiClient.java)]
+} catch (Exception e) {
+    System.err.println("[API] authenticate: " + e.getMessage());
+    return false; // valeur securisee par defaut
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption=Capture d'exception socket POP3 (MailClientGUI.java)]
+} catch (Exception e) {
+    SwingUtilities.invokeLater(() ->
+        JOptionPane.showMessageDialog(this,
+            "Erreur POP3 : " + e.getMessage()));
+}
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{c6.png}
+    \caption{Exception reseau capturee -- serveur indisponible}
+    \label{fig:client_server_down}
+\end{figure}
+
+\textbf{Résultat :} Les exceptions \texttt{ConnectException} sont capturées. Le client affiche un message d'erreur et ne plante pas.
+
+\subsection{Tableau récapitulatif des tests clients}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{5cm}|p{3cm}|p{4.5cm}|}
+        \hline
+        \textbf{Scenario} & \textbf{Transport} & \textbf{Resultat} \\
+        \hline
+        Auth valide via REST & HTTP :8080 & \textbf{OK} Boutons actives \\
+        Consultation POP3 (STAT) & Socket :110 & \textbf{OK} Stats affichees \\
+        Consultation IMAP (SELECT) & Socket :1430 & \textbf{OK} EXISTS affiche \\
+        Auth invalide & HTTP :8080 & \textbf{ECHEC} Erreur affichee \\
+        Serveur indisponible & HTTP / Socket & \textbf{OK} Exception capturee \\
+        \hline
+    \end{tabular}
+    \caption{Recapitulatif des tests clients de messagerie}
+    \label{tab:clients_tests}
+\end{table}
+
+\subsection{Conclusion Partie 7}
+
+Le client \texttt{MailClientGUI} a été développé et testé avec succès. Il utilise le \texttt{RestApiClient} pour l'authentification via l'API REST et des sockets TCP directs pour interroger les serveurs POP3 (port 110) et IMAP (port 1430). Les exceptions réseau sont correctement capturées.
+
+% ============================================================
+% PARTIE 8 : SCALABILITE ET LOAD BALANCING
+% ============================================================
+
+\newpage
+\section{Partie 8 : Scalabilité et Load Balancing}
+
+\subsection{Introduction}
+
+Cette huitième partie met en place un mécanisme de répartition de charge (Load Balancing) en Java pur. Le \texttt{LoadBalancer} écoute sur le port 8080 et distribue les requêtes vers trois instances de \texttt{SimpleApiServer} (ports 8081, 8082, 8083) en Round Robin. Le \texttt{LoadTestClient} simule 8 clients concurrents envoyant des requêtes POST et GET vers l'API.
+
+\subsection{Architecture déployée}
+
+\begin{figure}[H]
+    \centering
+    \begin{verbatim}
+    Clients HTTP (8 threads)
+             |
+             v
+    +---------------------+
+    |   LoadBalancer      |    Port 8080
+    |   Round Robin       |    AtomicInteger counter
+    |   Virtual Threads   |
+    +---------------------+
+       /        |        \
+      v         v         v
+    :8081     :8082     :8083
+    API #1   API #2   API #3
+    (SimpleApiServer -- stockage en memoire)
+    \end{verbatim}
+    \caption{Architecture Load Balancer Round Robin}
+    \label{fig:lb_arch}
+\end{figure}
+
+\begin{lstlisting}[caption=Extrait LoadBalancer.java -- algorithme Round Robin]
+private static final String[] BACKENDS = {
+    "http://localhost:8081",
+    "http://localhost:8082",
+    "http://localhost:8083"
+};
+private static final AtomicInteger COUNTER = new AtomicInteger(0);
+
+// Selection cyclique du backend
+String backend = BACKENDS[COUNTER.getAndIncrement() % BACKENDS.length];
+\end{lstlisting}
+
+\subsection{Démarrage des composants}
+
+\begin{lstlisting}[caption=Demarrage des 3 backends et du Load Balancer]
+$ java SimpleApiServer 8081  -->  Simple API server started on :8081
+$ java SimpleApiServer 8082  -->  Simple API server started on :8082
+$ java SimpleApiServer 8083  -->  Simple API server started on :8083
+$ java LoadBalancer          -->  Load Balancer started on port 8080
+\end{lstlisting}
+
+
+
+\subsection{Tests de Load Balancing avec Différents Scénarios}
+
+\subsubsection{Scénario 1 : Répartition simple (Round Robin)}
+
+\textbf{Objectif :} Envoyer plusieurs requêtes successives, vérifier dans les logs la distribution entre les serveurs, identifier le serveur ayant traité chaque requête.
+
+\begin{lstlisting}[caption=Envoi de 6 requetes successives via curl]
+$ curl http://localhost:8080/api/emails?recipient=alice   # --> 8081
+$ curl http://localhost:8080/api/emails?recipient=alice   # --> 8082
+$ curl http://localhost:8080/api/emails?recipient=alice   # --> 8083
+$ curl http://localhost:8080/api/emails?recipient=alice   # --> 8081
+$ curl http://localhost:8080/api/emails?recipient=alice   # --> 8082
+$ curl http://localhost:8080/api/emails?recipient=alice   # --> 8083
+\end{lstlisting}
+
+
+
+\textbf{Résultat :} Les requêtes sont distribuées cycliquement 8081 $\rightarrow$ 8082 $\rightarrow$ 8083 $\rightarrow$ 8081 $\rightarrow$ ... La rotation est confirmée dans les logs de chaque backend.
+
+\subsubsection{Scénario 2 : Charge concurrente (8 threads)}
+
+\textbf{Objectif :} Simuler plusieurs clients simultanés, vérifier la distribution de charge et mesurer les temps de réponse sur le serveur unique.
+
+\begin{lstlisting}[caption=Configuration du test de charge]
+Threads Clients : 8
+Endpoints testes :
+  POST /api/emails          (creation d'email)
+  GET  /api/emails?recipient=... (recuperation)
+Infrastructure : Serveur API autonome (sans load-balancer)
+\end{lstlisting}
+
+
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|l|l|l|}
+        \hline
+        \textbf{N} & \textbf{Temps total (ms)} & \textbf{Moy/thread (ms)} & \textbf{Total req} & \textbf{Debit (req/s)} \\
+        \hline
+        10  & 902   & 890   & 160   & 177   \\
+        100 & 1~486 & 1~450 & 1~600 & 1~076 \\
+        200 & 2~135 & 2~090 & 3~200 & 1~498 \\
+        \hline
+    \end{tabular}
+    \caption{Resultats du test de charge -- serveur unique (8 threads)}
+    \label{tab:lb_single_perf}
+\end{table}
+
+
+
+\textbf{Résultat :} Le serveur unique atteint un débit maximal d'environ \textbf{1~500~req/s} pour 8 clients simultanés. Le doublement des requêtes (N=100 à N=200) n'engendre qu'une augmentation de 43\% du temps de traitement.
+
+\subsubsection{Scénario 3 : Saturation progressive et comparaison Méthode A vs Méthode B}
+
+\textbf{Objectif :} Augmenter progressivement le nombre de requêtes et comparer les performances entre le serveur unique (Méthode A) et le load balancer avec 3 backends (Méthode B).
+
+\begin{lstlisting}[caption=Tests comparatifs -- Methode A vs Methode B]
+# Methode A : Serveur unique
+$ java LoadTestClient 10   --> 902    ms  (160 req)
+$ java LoadTestClient 100  --> 1 486  ms  (1 600 req)
+$ java LoadTestClient 200  --> 2 135  ms  (3 200 req)
+$ java LoadTestClient 10000--> 523 738 ms (~8.7 min, 160 000 req)
+
+# Methode B : Load Balancer + 3 backends
+$ java LoadTestClient 10   --> 1 113  ms  (160 req)
+$ java LoadTestClient 100  --> 1 650  ms  (1 600 req)
+$ java LoadTestClient 200  --> 2 300  ms  (3 200 req)
+$ java LoadTestClient 10000--> 185 287 ms (~3.1 min, 160 000 req)
+\end{lstlisting}
+
+
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|l|p{4.5cm}|}
+        \hline
+        \textbf{Metrique} & \textbf{Methode A (Unique)} & \textbf{Methode B (LB)} & \textbf{Conclusion} \\
+        \hline
+        Temps (N=10)     & 902 ms     & 1~113 ms   & Legere perte (overhead LB) \\
+        Temps (N=100)    & 1~486 ms   & 1~650 ms   & Stable \\
+        Temps (N=200)    & 2~135 ms   & 2~300 ms   & Stable \\
+        Temps (N=10~000) & 523~738 ms & 185~287 ms & Gain de 282\% (x2.8) \\
+        Debit max        & $\sim$1~500 req/s & $\sim$1~750 req/s & Amelioration \\
+        \hline
+    \end{tabular}
+    \caption{Tableau comparatif des performances -- Serveur unique vs Load Balancer}
+    \label{tab:lb_perf_cmp}
+\end{table}
+
+\textbf{Résultat :} Pour de faibles charges (N $\leq$ 200), le surcoût du Load Balancer compense légèrement le gain de parallélisme. Pour N=10~000, l'avantage est décisif : \textbf{185~287~ms} contre \textbf{523~738~ms}, soit un \textbf{gain de 2,8$\times$} (282\%). Cela s'explique par :
+\begin{itemize}
+    \item \textbf{Répartition des données} : chaque backend ne gère qu'un tiers des emails en mémoire ($O(N/3)$ au lieu de $O(N)$)
+    \item \textbf{Parallélisme réel} : 3 processus Java distincts exploitent mieux les cœurs du processeur
+    \item \textbf{Gestion mémoire} : la pression sur le Garbage Collector est répartie entre les instances
+\end{itemize}
+
+\subsubsection{Scénario 4 : Panne d'un nœud}
+
+\textbf{Objectif :} Arrêter une instance backend, continuer les requêtes, vérifier le comportement du Load Balancer.
+
+\begin{lstlisting}[caption=Arret du backend 8082 et observation]
+# Arreter SimpleApiServer sur le port 8082 (Ctrl+C)
+
+# req 1 --> 8081 : 200 OK
+# req 2 --> 8082 : {"error":"Connection refused"} (502)
+# req 3 --> 8083 : 200 OK
+# req 4 --> 8081 : 200 OK
+\end{lstlisting}
+
+
+
+\textbf{Résultat :} Les requêtes vers le nœud 8082 retournent \texttt{502 Bad Gateway}. Les backends 8081 et 8083 continuent normalement. Le service reste partiellement disponible (2 backends sur 3).
+
+\subsubsection{Scénario 5 : Reprise d'un nœud}
+
+\textbf{Objectif :} Redémarrer le serveur arrêté et vérifier sa réintégration automatique dans la rotation.
+
+\begin{lstlisting}[caption=Redemarrage du backend 8082]
+$ java SimpleApiServer 8082
+Simple API server started on http://localhost:8082
+
+# req 1 --> 8081 : 200 OK
+# req 2 --> 8082 : 200 OK  (reintegre automatiquement)
+# req 3 --> 8083 : 200 OK
+\end{lstlisting}
+
+
+
+\textbf{Résultat :} Le backend 8082 est réintégré dans le Round Robin dès son redémarrage, sans configuration manuelle.
+
+\subsection{Tableau récapitulatif des tests Load Balancing}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4cm}|p{3.5cm}|p{5cm}|}
+        \hline
+        \textbf{Scenario} & \textbf{Condition} & \textbf{Resultat mesure} \\
+        \hline
+        Repartition simple & 6 requetes successives & \textbf{OK} Rotation 8081$\rightarrow$8082$\rightarrow$8083 confirmee \\
+        Charge concurrente & 8 threads, N=10 & \textbf{OK} 902 ms, 177 req/s \\
+        Saturation progressive & N=10 a 200 & \textbf{OK} 902 ms $\rightarrow$ 2~135 ms, 1~498 req/s max \\
+        Comparaison N=10~000 & LB vs unique & \textbf{OK} 185~287 ms vs 523~738 ms (gain x2.8) \\
+        Panne d'un noeud & Backend 8082 arrete & \textbf{PARTIEL} 502 sur ce noeud, autres OK \\
+        Reprise d'un noeud & Backend 8082 redemarre & \textbf{OK} Reintegration automatique \\
+        \hline
+    \end{tabular}
+    \caption{Recapitulatif des tests Load Balancing avec resultats mesures}
+    \label{tab:lb_tests}
+\end{table}
+
+\subsection{Discussion et analyse}
+
+\subsubsection{Distribution réelle de la charge}
+La distribution Round Robin est équitable : chaque backend reçoit $\frac{1}{3}$ des requêtes. L'\texttt{AtomicInteger} garantit la thread-safety sous charge concurrente.
+
+\subsubsection{Tolérance aux pannes}
+L'arrêt d'un backend ne bloque pas le service global. Les deux backends restants continuent de répondre. Le nœud redémarré est réintégré immédiatement grâce au Round Robin continu.
+
+\subsubsection{Limites identifiées}
+\begin{itemize}
+    \item Absence de \textit{health check} actif : les pannes ne sont pas détectées proactivement
+    \item Les backends \texttt{SimpleApiServer} utilisent un stockage en mémoire (pas MySQL partagé)
+    \item Algorithme Round Robin simple sans pondération ni Least Connections
+\end{itemize}
+
+\subsection{Conclusion Partie 8}
+
+Les cinq scénarios ont été réalisés avec succès. Le Load Balancer Round Robin en Java pur démontre :
+\begin{enumerate}
+    \item Une distribution effective et équitable des requêtes \textbf{[OK]}
+    \item Un débit maximal de 1~500 req/s sur le serveur unique \textbf{[OK]}
+    \item Un gain de performance de 2,8$\times$ pour N=10~000 requêtes \textbf{[OK]}
+    \item Une continuité partielle de service lors d'une panne \textbf{[PARTIEL]}
+    \item Une réintégration automatique après reprise d'un nœud \textbf{[OK]}
+\end{enumerate}
+
+% ============================================================
+% CONCLUSION GENERALE
+% ============================================================
+
+\newpage
+\section{Conclusion Générale}
+
+Ce TP a permis de construire progressivement un système de messagerie distribué complet :
+
+\begin{enumerate}
+    \item \textbf{Partie 1} : Prise en main et validation des protocoles SMTP et POP3
+    \item \textbf{Partie 2} : Développement du serveur IMAP conforme à la RFC 9051
+    \item \textbf{Partie 3} : Interfaces graphiques de supervision (SMTP, POP3, IMAP)
+    \item \textbf{Partie 4} : Serveur d'authentification distribué avec Java RMI
+    \item \textbf{Partie 5} : Intégration MySQL centralisée via REST API (JDBC, 4 tables)
+    \item \textbf{Partie 6} : Interface client Swing s'appuyant sur l'API REST
+    \item \textbf{Partie 7} : Client \texttt{MailClientGUI} (POP3 STAT, IMAP SELECT, auth REST)
+    \item \textbf{Partie 8} : Load Balancer Round Robin avec tests de charge réels (gain x2.8)
+\end{enumerate}
+
+Ce projet illustre concrètement les principes fondamentaux des systèmes distribués : séparation des couches, interopérabilité des protocoles, persistance centralisée et scalabilité horizontale.

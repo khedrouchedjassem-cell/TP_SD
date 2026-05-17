@@ -1,0 +1,10 @@
+From: alice@example.com
+To: bob@example.com, zaki@example.com
+Date: Mon, 16 Mar 2026 09:32:50 +0100
+Subject: (no subject)
+
+From: alice@example.com
+To: bob@example.com
+Subject: Test email
+
+Bonjour Bob et Zaki, ceci est un test.

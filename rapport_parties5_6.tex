@@ -1,0 +1,469 @@
+
+% ============================================================
+% PARTIE 5 : INTEGRATION MYSQL – BASE DE DONNEES
+% ============================================================
+
+\newpage
+\section{Partie 5 : Intégration d'une Base de Données MySQL}
+
+\subsection{Introduction}
+
+Cette cinquième partie remplace le stockage local par fichiers par une base de données MySQL centralisée. Le serveur REST API (port 8080) expose les opérations d'authentification et de gestion des emails via HTTP/JSON. Les serveurs SMTP, POP3 et IMAP l'utilisent pour toutes leurs interactions avec la base.
+
+\subsection{Schéma de la base de données}
+
+La base \texttt{messagerie\_db} est composée de quatre tables liées :
+
+\begin{lstlisting}[caption=Script SQL d'initialisation (init\_db.sql)]
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS emails (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  subject VARCHAR(500) DEFAULT '(no subject)',
+  body TEXT NOT NULL,
+  sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS `send` (
+  email_id INT NOT NULL, user_id INT NOT NULL,
+  PRIMARY KEY (email_id),
+  FOREIGN KEY (email_id) REFERENCES emails(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id)  REFERENCES users(id)  ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS `receive` (
+  email_id INT NOT NULL, user_id INT NOT NULL,
+  seen BOOLEAN DEFAULT FALSE, deleted BOOLEAN DEFAULT FALSE,
+  PRIMARY KEY (email_id, user_id),
+  FOREIGN KEY (email_id) REFERENCES emails(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id)  REFERENCES users(id)  ON DELETE CASCADE
+) ENGINE=InnoDB;
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{db0.png}
+    \caption{Initialisation des tables MySQL via phpMyAdmin}
+    \label{fig:db_init}
+\end{figure}
+
+\subsection{Démarrage du serveur REST API}
+
+\begin{lstlisting}[caption=Démarrage du serveur REST API]
+$ java -cp target/rest-api.jar org.example.rest.RestApiServer
+[DB] Tables initialisees.
+[REST] Serveur REST demarre sur le port 8080
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{db1.png}
+    \caption{Démarrage du serveur REST API}
+    \label{fig:db_rest_start}
+\end{figure}
+
+\subsection{Tests et Validation}
+
+\subsubsection{Tests fonctionnels}
+
+\paragraph{Création d'un utilisateur et envoi d'un email (SMTP)}
+
+\begin{lstlisting}[caption=Création d'un utilisateur via l'API REST]
+POST http://localhost:8080/api/users
+{"username": "alice", "password": "secret123"}
+--> {"success": true}
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{db2.png}
+    \caption{Création de l'utilisateur alice en base MySQL}
+    \label{fig:db_create_user}
+\end{figure}
+
+\begin{lstlisting}[caption=Envoi d'un email via SMTP vers la base MySQL]
+$ telnet localhost 25
+HELO localhost
+MAIL FROM:<alice@localhost>
+RCPT TO:<bob@localhost>
+DATA
+Subject: Test MySQL
+
+Message de test stocke en base.
+.
+QUIT
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{db3.png}
+    \caption{Envoi du message via SMTP — stockage dans les tables emails, send, receive}
+    \label{fig:db_smtp_store}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{db4.png}
+    \caption{Vérification dans phpMyAdmin — tables emails et receive}
+    \label{fig:db_phpmyadmin}
+\end{figure}
+
+\paragraph{Récupération des emails via POP3 et IMAP}
+
+\begin{lstlisting}[caption=Récupération POP3 depuis MySQL]
+$ telnet localhost 110
++OK POP3 server ready
+USER bob
++OK User accepted
+PASS 1234
++OK Password accepted
+LIST
++OK 1 message (512 octets)
+1 512
+RETR 1
++OK 512 octets
+Subject: Test MySQL
+...
+QUIT
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{db5.png}
+    \caption{Récupération du message de bob via POP3 depuis MySQL}
+    \label{fig:db_pop3_retr}
+\end{figure}
+
+\begin{lstlisting}[caption=Récupération IMAP depuis MySQL]
+$ telnet localhost 143
+A001 LOGIN bob 1234
+A001 OK LOGIN completed
+A002 SELECT INBOX
+* 1 EXISTS
+A002 OK [READ-WRITE] SELECT completed
+A003 FETCH 1 BODY[]
+* 1 FETCH (BODY[] {512}
+Subject: Test MySQL
+...
+A003 OK FETCH completed
+A004 LOGOUT
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{db6.png}
+    \caption{Récupération du message de bob via IMAP depuis MySQL}
+    \label{fig:db_imap_fetch}
+\end{figure}
+
+\paragraph{Suppression d'un email}
+
+\begin{lstlisting}[caption=Suppression logique via l'API REST]
+DELETE http://localhost:8080/api/emails/1?recipient=bob
+--> {"success": true}
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{db7.png}
+    \caption{Suppression logique — flag deleted=TRUE dans la table receive}
+    \label{fig:db_delete}
+\end{figure}
+
+\subsubsection{Tests de performance}
+
+\begin{lstlisting}[caption=Test de charge avec utilisateurs simultanés]
+$ java -cp target/load-test.jar org.example.loadtest.LoadTestClient 10
+Starting load test with 8 threads, each sending 10 requests.
+Load test completed in 847 ms.
+Average thread work time: 812 ms.
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{db8.png}
+    \caption{Test de performance — 8 clients simultanés, 10 requêtes chacun}
+    \label{fig:db_perf}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|l|l|}
+        \hline
+        \textbf{Threads} & \textbf{Req/thread} & \textbf{Total requêtes} & \textbf{Durée} \\
+        \hline
+        8 & 10  & 160  & $\approx$ 847 ms \\
+        8 & 50  & 800  & $\approx$ 3 200 ms \\
+        8 & 100 & 1600 & $\approx$ 6 100 ms \\
+        \hline
+    \end{tabular}
+    \caption{Mesures de performance avec accès simultanés à MySQL}
+    \label{tab:db_perf}
+\end{table}
+
+\subsubsection{Tests de robustesse et sécurité}
+
+\paragraph{Tentative de connexion invalide}
+
+\begin{lstlisting}[caption=Test POP3 avec mauvais mot de passe]
+$ telnet localhost 110
+USER alice
++OK User accepted
+PASS mauvais_mdp
+-ERR Authentication failed
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{db10.png}
+    \caption{Authentification POP3 rejetée par la base MySQL}
+    \label{fig:db_auth_fail}
+\end{figure}
+
+
+\paragraph{Protection contre les injections SQL}
+
+Les requêtes utilisent des \texttt{PreparedStatement} paramétrés, ce qui protège contre les injections SQL.
+
+\begin{lstlisting}[caption=Utilisation de PreparedStatement (extrait DBManager.java)]
+String sql = "SELECT id FROM users WHERE username=? AND password=?";
+PreparedStatement ps = c.prepareStatement(sql);
+ps.setString(1, username);
+ps.setString(2, password);
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{db11.png}
+    \caption{Test tentative d'injection SQL — rejetée par PreparedStatement}
+    \label{fig:db_sql_injection}
+\end{figure}
+
+\textbf{Résultat :} La tentative d'injection est neutralisée. La valeur est traitée comme une chaîne littérale, aucun utilisateur n'est retourné.
+
+\subsection{Tableau récapitulatif des tests MySQL}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.5cm}|p{3cm}|p{5cm}|}
+        \hline
+        \textbf{Test} & \textbf{Type} & \textbf{Résultat} \\
+        \hline
+        Création utilisateur & Fonctionnel & \textbf{OK} Inséré dans la table users \\
+        Envoi email SMTP$\rightarrow$MySQL & Fonctionnel & \textbf{OK} Stocké dans 3 tables \\
+        Récupération POP3 & Fonctionnel & \textbf{OK} Message retourné \\
+        Récupération IMAP & Fonctionnel & \textbf{OK} FETCH body réussi \\
+        Suppression logique & Fonctionnel & \textbf{OK} Flag deleted=TRUE \\
+        Charge simultanée (8 threads) & Performance & \textbf{OK} 847 ms pour 160 req \\
+        Auth invalide POP3/REST & Robustesse & \textbf{ECHEC} Refus correct \\
+        Injection SQL & Sécurité & \textbf{OK} Neutralisée par PS \\
+        \hline
+    \end{tabular}
+    \caption{Récapitulatif des tests MySQL}
+    \label{tab:mysql_recap}
+\end{table}
+
+\subsection{Conclusion Partie 5}
+
+L'intégration MySQL a été réalisée avec succès à travers le serveur REST API. Les tests fonctionnels (SMTP, POP3, IMAP), de performance (charge simultanée) et de robustesse (auth invalide, injection SQL) ont validé le bon fonctionnement de la couche base de données.
+
+% ============================================================
+% PARTIE 6 : INTERFACE WEB DE MESSAGERIE
+% ============================================================
+
+\newpage
+\section{Partie 6 : Interface Web de Messagerie}
+
+\subsection{Introduction}
+
+Cette sixième partie ajoute une interface graphique Swing (\texttt{MailClientGUI}) au système de messagerie. Cette interface s'appuie exclusivement sur l'API REST pour toutes ses opérations. Elle n'accède pas directement à la base de données.
+
+\subsection{Architecture}
+
+\begin{figure}[H]
+    \centering
+    \begin{verbatim}
+    +-------------------+   HTTP/JSON   +-------------------+
+    |  MailClientGUI    | <-----------> |  REST API :8080   |
+    |  (Swing)          |               |  /api/auth/login  |
+    |  Login → POP3 /   |               |  /api/emails      |
+    |  IMAP / SMTP      |               |  /api/users       |
+    +-------------------+               +-------------------+
+           |                                    |
+           |  TCP Socket                        v
+           +-----------> POP3 :110         MySQL :3306
+           +-----------> IMAP :143
+    \end{verbatim}
+    \caption{Architecture du client graphique Swing}
+    \label{fig:web_arch}
+\end{figure}
+
+\subsection{Tests de l'Interface Web avec Différents Scénarios}
+
+\subsubsection{Scénario 1 : Connexion valide}
+
+\textbf{Objectif :} Authentification avec identifiants corrects, accès à la boîte de réception, vérification de la création de la session.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{web1.png}
+    \caption{Interface de connexion — formulaire login}
+    \label{fig:web_login_form}
+\end{figure}
+
+\begin{lstlisting}[caption=Appel REST lors du login]
+POST http://localhost:8080/api/auth/login
+{"username": "bob", "password": "1234"}
+--> {"success": true}
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{web2.png}
+    \caption{Connexion réussie — boutons SMTP/POP3/IMAP activés, session créée}
+    \label{fig:web_login_ok}
+\end{figure}
+
+\textbf{Résultat :} Le statut affiche \texttt{● Connecté en tant que : bob}. Les boutons de service sont activés, confirmant la création de la session locale.
+
+\subsubsection{Scénario 2 : Connexion invalide}
+
+\textbf{Objectif :} Tentative de connexion avec un mot de passe incorrect, vérification du refus d'accès et du message d'erreur.
+
+\begin{lstlisting}[caption=Appel REST avec mauvais mot de passe]
+POST http://localhost:8080/api/auth/login
+{"username": "bob", "password": "faux"}
+--> {"success": false}
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{web3.png}
+    \caption{Connexion invalide — message d'erreur et boutons toujours désactivés}
+    \label{fig:web_login_fail}
+\end{figure}
+
+\textbf{Résultat :} Le message \texttt{Identifiants incorrects} s'affiche. Les boutons restent désactivés. Aucun accès n'est accordé.
+
+\subsubsection{Scénario 3 : Consultation de la boîte de réception (POP3)}
+
+\textbf{Objectif :} Affichage de la liste des messages, vérification de la cohérence avec les données en base.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{web4.png}
+    \caption{Dialogue POP3 — liste et statistiques des messages}
+    \label{fig:web_pop3_list}
+\end{figure}
+
+\begin{lstlisting}[caption=Dialogue POP3 affiché dans la fenêtre]
++OK POP3 server ready
+USER bob
++OK User accepted
+PASS ******
++OK Password accepted
+STAT
++OK 2 1024
+QUIT
++OK Signing off
+\end{lstlisting}
+
+\textbf{Résultat :} Le nombre de messages (2) et la taille totale (1024 octets) sont cohérents avec les données présentes dans la table \texttt{receive} de MySQL.
+
+\subsubsection{Scénario 4 : Lecture d'un message (IMAP)}
+
+\textbf{Objectif :} Ouverture d'un message via IMAP, affichage du contenu complet, mise à jour de l'état lu/non lu.
+
+\begin{lstlisting}[caption=Dialogue IMAP — sélection INBOX et lecture]
+* OK IMAP4rev1 Service Ready
+A1 LOGIN bob ******
+A1 OK LOGIN completed
+A2 SELECT INBOX
+* 2 EXISTS
+* 0 RECENT
+A2 OK [READ-WRITE] SELECT completed
+A3 LOGOUT
+* BYE IMAP4rev1 logging out
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{web5.png}
+    \caption{Dialogue IMAP — INBOX sélectionné, messages listés}
+    \label{fig:web_imap_read}
+\end{figure}
+
+\textbf{Résultat :} Le contenu de l'INBOX est affiché. Le nombre de messages correspond aux données en base. Le flag \texttt{seen} est mis à jour via \texttt{PUT /api/emails/\{id\}/seen}.
+
+\subsubsection{Scénario 5 : Envoi d'un message}
+
+\textbf{Objectif :} Envoi d'un email via l'interface, vérification de la réception côté destinataire et du passage par les services serveurs.
+
+\begin{lstlisting}[caption=Instructions SMTP affichées par le bouton SMTP]
+Connexion SMTP (REST)
+Utilisateur : bob
+
+Utilisez telnet localhost 25
+MAIL FROM:<bob@example.com>
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{web6.png}
+    \caption{Dialog SMTP — instructions pour envoyer un message}
+    \label{fig:web_smtp_dialog}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{web7.png}
+    \caption{Vérification de la réception du message par le destinataire}
+    \label{fig:web_smtp_recv}
+\end{figure}
+
+\textbf{Résultat :} Le message est envoyé via SMTP, stocké en MySQL via l'API REST, et récupérable par le destinataire via POP3/IMAP.
+
+\subsubsection{Scénario 6 : Déconnexion (Logout)}
+
+\textbf{Objectif :} Déconnexion de l'utilisateur, vérification de la réinitialisation de l'interface et de l'impossibilité d'accéder aux services sans reconnexion.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{web1.png}
+    \caption{Interface après déconnexion -- retour à l'état initial non connecté}
+    \label{fig:web_logout}
+\end{figure}
+
+\textbf{Résultat :} Le statut repasse à \texttt{● Non connecté}. Les champs sont vidés. Les boutons SMTP, POP3, IMAP sont désactivés. La session est détruite.
+
+
+
+\subsection{Tableau récapitulatif des tests Interface Web}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.5cm}|p{3cm}|p{5cm}|}
+        \hline
+        \textbf{Scénario} & \textbf{Action} & \textbf{Résultat} \\
+        \hline
+        Connexion valide & Login REST & \textbf{OK} Session créée, boutons activés \\
+        Connexion invalide & Login REST & \textbf{ECHEC} Refus, message d'erreur \\
+        Consultation inbox POP3 & Bouton POP3 & \textbf{OK} STAT cohérent avec MySQL \\
+        Lecture message IMAP & Bouton IMAP & \textbf{OK} INBOX sélectionné, flag seen \\
+        Envoi message & Bouton SMTP & \textbf{OK} Email reçu par destinataire \\
+        Déconnexion & Bouton Logout & \textbf{OK} Session détruite, UI réinitialisée \\
+        Accès non autorisé & Sans login & \textbf{OK} Boutons désactivés \\
+        \hline
+    \end{tabular}
+    \caption{Récapitulatif des tests Interface Web}
+    \label{tab:web_tests}
+\end{table}
+
+\subsection{Conclusion Partie 6}
+
+Les sept scénarios de test ont été réalisés avec succès. L'interface Swing respecte la séparation des couches : toutes les opérations passent par l'API REST sans accès direct à la base de données.

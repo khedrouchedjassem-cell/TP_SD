@@ -1,0 +1,10 @@
+From: alice@local
+To: zaki@local, bob@local
+Date: Thu, 12 Mar 2026 11:50:23 +0100
+Subject: (no subject)
+
+From: alice@local
+To: zaki@local, bob@local
+Subject: Message group�
+
+Bonjour � tous les deux.

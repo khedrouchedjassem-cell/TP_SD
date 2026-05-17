@@ -1,0 +1,210 @@
+{"timestamp":"2026-03-16 14:20:33","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session POP3 démarrée ==="}
+{"timestamp":"2026-03-16 14:20:35","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"Serveur POP3 démarré sur le port 110"}
+{"timestamp":"2026-03-16 14:20:44","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-16 14:20:44","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server ready"}
+{"timestamp":"2026-03-16 14:20:53","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER bob"}
+{"timestamp":"2026-03-16 14:20:53","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK User accepted"}
+{"timestamp":"2026-03-16 14:21:06","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"PASS 123"}
+{"timestamp":"2026-03-16 14:21:06","level":"AUTH","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"Authentification réussie"}
+{"timestamp":"2026-03-16 14:21:06","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK Password accepted"}
+{"timestamp":"2026-03-16 14:21:14","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"STAT"}
+{"timestamp":"2026-03-16 14:21:14","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK 7 1426"}
+{"timestamp":"2026-03-16 14:23:31","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session POP3 démarrée ==="}
+{"timestamp":"2026-03-16 14:23:33","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"Serveur POP3 démarré sur le port 110"}
+{"timestamp":"2026-03-16 14:23:37","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-16 14:23:37","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server ready"}
+{"timestamp":"2026-03-16 14:23:53","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER bob"}
+{"timestamp":"2026-03-16 14:23:53","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK User accepted"}
+{"timestamp":"2026-03-16 14:24:01","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"PASS 123"}
+{"timestamp":"2026-03-16 14:24:01","level":"AUTH","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"Authentification réussie"}
+{"timestamp":"2026-03-16 14:24:01","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK Password accepted"}
+{"timestamp":"2026-03-16 14:24:46","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session POP3 démarrée ==="}
+{"timestamp":"2026-03-16 14:24:54","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"Serveur POP3 démarré sur le port 110"}
+{"timestamp":"2026-03-16 14:24:57","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-16 14:24:58","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server ready"}
+{"timestamp":"2026-03-16 14:25:02","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER bob"}
+{"timestamp":"2026-03-16 14:25:02","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK User accepted"}
+{"timestamp":"2026-03-16 14:25:08","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"PASS 123"}
+{"timestamp":"2026-03-16 14:25:08","level":"AUTH","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"Authentification réussie"}
+{"timestamp":"2026-03-16 14:25:08","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK Password accepted"}
+{"timestamp":"2026-03-16 14:25:12","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"Déconnexion"}
+{"timestamp":"2026-03-16 14:28:41","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session POP3 démarrée ==="}
+{"timestamp":"2026-03-16 14:28:48","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"Serveur POP3 démarré sur le port 110"}
+{"timestamp":"2026-03-16 14:28:58","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-16 14:28:58","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server ready"}
+{"timestamp":"2026-03-16 14:29:05","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER islem"}
+{"timestamp":"2026-03-16 14:29:05","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"-ERR User not found"}
+{"timestamp":"2026-03-16 14:29:10","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER bob"}
+{"timestamp":"2026-03-16 14:29:10","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK User accepted"}
+{"timestamp":"2026-03-16 14:29:15","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"User\"}
+{"timestamp":"2026-03-16 14:29:15","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"-ERR Unknown command"}
+{"timestamp":"2026-03-16 14:29:21","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"USER bob"}
+{"timestamp":"2026-03-16 14:29:21","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK User accepted"}
+{"timestamp":"2026-03-16 14:29:26","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"PASS 123"}
+{"timestamp":"2026-03-16 14:29:26","level":"AUTH","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"AUTH FAIL mauvais mot de passe"}
+{"timestamp":"2026-03-16 14:29:26","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"-ERR Authentication failed"}
+{"timestamp":"2026-03-16 14:29:33","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"Déconnexion"}
+{"timestamp":"2026-03-28 18:53:55","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session POP3 démarrée ==="}
+{"timestamp":"2026-03-28 18:54:30","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"Serveur POP3 démarré sur le port 110"}
+{"timestamp":"2026-03-28 19:01:17","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-28 19:01:17","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server ready"}
+{"timestamp":"2026-03-28 19:01:20","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER zaki"}
+{"timestamp":"2026-03-28 19:01:20","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"+OK User accepted"}
+{"timestamp":"2026-03-28 19:05:47","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"PASS abcd"}
+{"timestamp":"2026-03-28 19:05:47","level":"AUTH","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"AUTH OK token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ6YWtpIiwiaWF0IjoxNzc0NzIxMTQ3LCJleHAiOjE3NzQ3MjQ3NDd9.7aIy-KF-s1qMZQ97FxadydiX_bPvEhYCgMvYVDfThWA"}
+{"timestamp":"2026-03-28 19:05:47","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"+OK Password accepted"}
+{"timestamp":"2026-03-28 19:05:58","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"STAT"}
+{"timestamp":"2026-03-28 19:05:58","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"+OK 9 1890"}
+{"timestamp":"2026-03-28 19:06:06","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"LIST"}
+{"timestamp":"2026-03-28 19:06:06","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"+OK 9 messages"}
+{"timestamp":"2026-03-28 19:09:43","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"RETR 1"}
+{"timestamp":"2026-03-28 19:09:43","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"+OK 193 octets"}
+{"timestamp":"2026-03-28 19:09:43","level":"RETR","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"RETR message 1"}
+{"timestamp":"2026-03-28 19:09:59","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"QUIT"}
+{"timestamp":"2026-03-28 19:09:59","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"+OK POP3 server signing off"}
+{"timestamp":"2026-03-28 19:09:59","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"QUIT"}
+{"timestamp":"2026-03-28 19:09:59","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"Déconnexion"}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{"timestamp":"2026-03-28 19:14:05","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session POP3 démarrée ==="}
+{"timestamp":"2026-03-28 21:39:34","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session POP3 démarrée ==="}
+{"timestamp":"2026-03-28 21:39:38","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"Serveur POP3 démarré sur le port 110"}
+{"timestamp":"2026-03-28 21:41:32","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-28 21:41:32","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server ready"}
+{"timestamp":"2026-03-28 21:41:50","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER bob"}
+{"timestamp":"2026-03-28 21:41:50","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK User accepted"}
+{"timestamp":"2026-03-28 21:42:01","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"PASS 1234"}
+{"timestamp":"2026-03-28 21:42:01","level":"AUTH","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"AUTH OK token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJib2IiLCJpYXQiOjE3NzQ3MzA1MjEsImV4cCI6MTc3NDczNDEyMX0.RkTcW2-9Ex4wZZP-DM8NBQhH2C8c2Me2031iheHOatY"}
+{"timestamp":"2026-03-28 21:42:01","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK Password accepted"}
+{"timestamp":"2026-03-28 21:42:23","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"STAT"}
+{"timestamp":"2026-03-28 21:42:23","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK 9 1990"}
+{"timestamp":"2026-03-28 21:42:28","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"LISRT"}
+{"timestamp":"2026-03-28 21:42:28","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"-ERR Unknown command"}
+{"timestamp":"2026-03-28 21:42:31","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":""}
+{"timestamp":"2026-03-28 21:42:31","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"-ERR Unknown command"}
+{"timestamp":"2026-03-28 21:42:32","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":""}
+{"timestamp":"2026-03-28 21:42:32","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"-ERR Unknown command"}
+{"timestamp":"2026-03-28 21:42:44","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session POP3 démarrée ==="}
+{"timestamp":"2026-03-28 21:42:46","level":"INFO","server":"POP3","client_ip":"0.0.0.0","username":"","message":"Serveur POP3 démarré sur le port 110"}
+{"timestamp":"2026-03-28 21:42:53","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-28 21:42:53","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server ready"}
+{"timestamp":"2026-03-28 21:43:09","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER bob"}
+{"timestamp":"2026-03-28 21:43:09","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK User accepted"}
+{"timestamp":"2026-03-28 21:43:17","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"PASS 1234"}
+{"timestamp":"2026-03-28 21:43:18","level":"AUTH","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"AUTH OK token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJib2IiLCJpYXQiOjE3NzQ3MzA1OTgsImV4cCI6MTc3NDczNDE5OH0.GNjEZ21hh09tmY70lix3z4zDzksIcRKRvAsJk-zOsmc"}
+{"timestamp":"2026-03-28 21:43:18","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK Password accepted"}
+{"timestamp":"2026-03-28 21:43:26","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"STAT"}
+{"timestamp":"2026-03-28 21:43:26","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK 9 1990"}
+{"timestamp":"2026-03-28 21:43:29","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"LIST"}
+{"timestamp":"2026-03-28 21:43:29","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK 9 messages"}
+{"timestamp":"2026-03-28 21:43:33","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"QUIT"}
+{"timestamp":"2026-03-28 21:43:33","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK POP3 server signing off"}
+{"timestamp":"2026-03-28 21:43:33","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"QUIT"}
+{"timestamp":"2026-03-28 21:43:33","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"Déconnexion"}
+{"timestamp":"2026-03-28 21:43:59","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-28 21:43:59","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server ready"}
+{"timestamp":"2026-03-28 21:44:04","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER bob"}
+{"timestamp":"2026-03-28 21:44:04","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK User accepted"}
+{"timestamp":"2026-03-28 21:44:09","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"PASS 1234"}
+{"timestamp":"2026-03-28 21:44:09","level":"AUTH","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"AUTH OK token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJib2IiLCJpYXQiOjE3NzQ3MzA2NDksImV4cCI6MTc3NDczNDI0OX0.24cdJ0e1XV6pu-odtcXYw-GUSIyu3AlphA_GmGQxdrc"}
+{"timestamp":"2026-03-28 21:44:09","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK Password accepted"}
+{"timestamp":"2026-03-28 21:44:12","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"STAT"}
+{"timestamp":"2026-03-28 21:44:12","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK 9 1990"}
+{"timestamp":"2026-03-28 21:44:15","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"LIST"}
+{"timestamp":"2026-03-28 21:44:15","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK 9 messages"}
+{"timestamp":"2026-03-28 21:44:19","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"QUIT"}
+{"timestamp":"2026-03-28 21:44:19","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK POP3 server signing off"}
+{"timestamp":"2026-03-28 21:44:19","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"QUIT"}
+{"timestamp":"2026-03-28 21:44:19","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"Déconnexion"}
+{"timestamp":"2026-03-28 21:44:44","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-28 21:44:44","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server ready"}
+{"timestamp":"2026-03-28 21:44:49","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER bob"}
+{"timestamp":"2026-03-28 21:44:49","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK User accepted"}
+{"timestamp":"2026-03-28 21:44:56","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"PASS 13"}
+{"timestamp":"2026-03-28 21:44:56","level":"AUTH","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"AUTH FAIL mauvais mot de passe"}
+{"timestamp":"2026-03-28 21:44:56","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"-ERR Authentication failed"}
+{"timestamp":"2026-03-28 21:44:56","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":""}
+{"timestamp":"2026-03-28 21:44:56","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"-ERR Unknown command"}
+{"timestamp":"2026-03-28 21:44:56","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":""}
+{"timestamp":"2026-03-28 21:44:56","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"-ERR Unknown command"}
+{"timestamp":"2026-03-28 21:45:01","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":""}
+{"timestamp":"2026-03-28 21:45:01","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"-ERR Unknown command"}
+{"timestamp":"2026-03-28 21:45:01","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":""}
+{"timestamp":"2026-03-28 21:45:01","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"-ERR Unknown command"}
+{"timestamp":"2026-03-28 21:45:02","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":""}
+{"timestamp":"2026-03-28 21:45:02","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"-ERR Unknown command"}
+{"timestamp":"2026-03-28 21:45:05","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"QUIT"}
+{"timestamp":"2026-03-28 21:45:05","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK POP3 server signing off"}
+{"timestamp":"2026-03-28 21:45:05","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"QUIT"}
+{"timestamp":"2026-03-28 21:45:05","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"Déconnexion"}
+{"timestamp":"2026-03-28 21:45:11","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-28 21:45:11","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server ready"}
+{"timestamp":"2026-03-28 21:45:16","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER bob"}
+{"timestamp":"2026-03-28 21:45:16","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK User accepted"}
+{"timestamp":"2026-03-28 21:45:21","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"PASS 1234"}
+{"timestamp":"2026-03-28 21:45:21","level":"AUTH","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"AUTH OK token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJib2IiLCJpYXQiOjE3NzQ3MzA3MjEsImV4cCI6MTc3NDczNDMyMX0.XQRfmNOiAbW26YTKIJcLQwlHbsZo09FbB5VW_qaSOlo"}
+{"timestamp":"2026-03-28 21:45:21","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK Password accepted"}
+{"timestamp":"2026-03-28 21:45:25","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"QUIT"}
+{"timestamp":"2026-03-28 21:45:25","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK POP3 server signing off"}
+{"timestamp":"2026-03-28 21:45:25","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"QUIT"}
+{"timestamp":"2026-03-28 21:45:25","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"Déconnexion"}
+{"timestamp":"2026-03-28 21:47:05","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-28 21:47:05","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server ready"}
+{"timestamp":"2026-03-28 21:47:10","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER bob"}
+{"timestamp":"2026-03-28 21:47:10","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK User accepted"}
+{"timestamp":"2026-03-28 21:47:19","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"PASS wrongpass"}
+{"timestamp":"2026-03-28 21:47:19","level":"AUTH","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"AUTH FAIL mauvais mot de passe"}
+{"timestamp":"2026-03-28 21:47:19","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"-ERR Authentication failed"}
+{"timestamp":"2026-03-28 21:47:23","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"QUIT"}
+{"timestamp":"2026-03-28 21:47:23","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"+OK POP3 server signing off"}
+{"timestamp":"2026-03-28 21:47:23","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"QUIT"}
+{"timestamp":"2026-03-28 21:47:23","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"Déconnexion"}
+{"timestamp":"2026-03-29 00:00:01","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-29 00:00:01","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server ready"}
+{"timestamp":"2026-03-29 00:00:07","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER abdou"}
+{"timestamp":"2026-03-29 00:00:07","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"-ERR User not found"}
+{"timestamp":"2026-03-29 00:02:46","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"QUIT"}
+{"timestamp":"2026-03-29 00:02:46","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server signing off"}
+{"timestamp":"2026-03-29 00:02:46","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"QUIT"}
+{"timestamp":"2026-03-29 00:02:46","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Déconnexion"}
+{"timestamp":"2026-03-29 00:02:48","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-29 00:02:48","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server ready"}
+{"timestamp":"2026-03-29 00:02:53","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER zaki"}
+{"timestamp":"2026-03-29 00:02:53","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"+OK User accepted"}
+{"timestamp":"2026-03-29 00:02:55","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":""}
+{"timestamp":"2026-03-29 00:02:55","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"-ERR Unknown command"}
+{"timestamp":"2026-03-29 00:03:19","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"[A[A[B[B[B[B[B[B[B[B[B[B[B[B[B[BQUIT"}
+{"timestamp":"2026-03-29 00:03:19","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"-ERR Unknown command"}
+{"timestamp":"2026-03-29 00:03:21","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"QUIT"}
+{"timestamp":"2026-03-29 00:03:21","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"+OK POP3 server signing off"}
+{"timestamp":"2026-03-29 00:03:21","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"QUIT"}
+{"timestamp":"2026-03-29 00:03:21","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"Déconnexion"}
+{"timestamp":"2026-03-29 00:07:50","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-29 00:07:50","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"+OK POP3 server ready"}
+{"timestamp":"2026-03-29 00:08:00","level":"CLIENT","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"USER abdou"}
+{"timestamp":"2026-03-29 00:08:00","level":"SERVER","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"-ERR User not found"}
+{"timestamp":"2026-03-29 09:45:55","level":"ERROR","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Connection reset"}
+{"timestamp":"2026-03-29 09:45:55","level":"INFO","server":"POP3","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Déconnexion"}

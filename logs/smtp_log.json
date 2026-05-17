@@ -1,0 +1,56 @@
+{"timestamp":"2026-03-16 09:26:48","level":"INFO","server":"SMTP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session SMTP démarrée ==="}
+{"timestamp":"2026-03-16 09:28:30","level":"INFO","server":"SMTP","client_ip":"0.0.0.0","username":"","message":"Serveur SMTP démarré sur le port 25"}
+{"timestamp":"2026-03-16 09:28:38","level":"INFO","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-03-16 09:28:38","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"220 smtp.example.com Service Ready"}
+{"timestamp":"2026-03-16 09:28:51","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"HELO client.example.com"}
+{"timestamp":"2026-03-16 09:28:51","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"250 Hello client.example.com"}
+{"timestamp":"2026-03-16 09:28:51","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"MAIL FROM:<alice@example.com>"}
+{"timestamp":"2026-03-16 09:28:51","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"250 OK"}
+{"timestamp":"2026-03-16 09:28:51","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"RCPT TO:<bob@example.com>"}
+{"timestamp":"2026-03-16 09:28:51","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"250 OK"}
+{"timestamp":"2026-03-16 09:28:51","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"RCPT TO:<zaki@example.com>"}
+{"timestamp":"2026-03-16 09:28:51","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"250 OK"}
+{"timestamp":"2026-03-16 09:28:51","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"DATA"}
+{"timestamp":"2026-03-16 09:28:51","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"354 Start mail input; end with <CRLF>.<CRLF>"}
+{"timestamp":"2026-03-16 09:28:51","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"From: alice@example.com"}
+{"timestamp":"2026-03-16 09:28:51","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"To: bob@example.com"}
+{"timestamp":"2026-03-16 09:28:51","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Subject: Test email"}
+{"timestamp":"2026-03-16 09:28:51","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":""}
+{"timestamp":"2026-03-16 09:28:51","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Bonjour Bob et Zaki, ceci est un test."}
+{"timestamp":"2026-03-16 09:28:51","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"."}
+{"timestamp":"2026-03-16 09:28:51","level":"INFO","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"bob","message":"Email stocké → 20260316_092851.txt"}
+{"timestamp":"2026-03-16 09:28:51","level":"INFO","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"zaki","message":"Email stocké → 20260316_092851.txt"}
+{"timestamp":"2026-03-16 09:28:51","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"250 OK: Message accepted for delivery"}
+{"timestamp":"2026-03-30 12:03:39","level":"INFO","server":"SMTP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session SMTP démarrée ==="}
+{"timestamp":"2026-03-30 12:07:26","level":"INFO","server":"SMTP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session SMTP démarrée ==="}
+{"timestamp":"2026-03-30 12:11:59","level":"INFO","server":"SMTP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session SMTP démarrée ==="}
+{"timestamp":"2026-03-30 12:17:23","level":"INFO","server":"SMTP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session SMTP démarrée ==="}
+{"timestamp":"2026-03-30 12:23:03","level":"INFO","server":"SMTP","client_ip":"0.0.0.0","username":"","message":"Serveur SMTP démarré sur le port 25"}
+{"timestamp":"2026-04-09 10:46:07","level":"INFO","server":"SMTP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session SMTP démarrée ==="}
+{"timestamp":"2026-04-09 11:32:09","level":"INFO","server":"SMTP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session SMTP démarrée ==="}
+{"timestamp":"2026-04-09 11:32:31","level":"INFO","server":"SMTP","client_ip":"0.0.0.0","username":"","message":"Serveur SMTP démarré sur le port 25"}
+{"timestamp":"2026-05-08 01:44:12","level":"INFO","server":"SMTP","client_ip":"0.0.0.0","username":"","message":"=== Nouvelle session SMTP démarrée ==="}
+{"timestamp":"2026-05-08 01:55:07","level":"INFO","server":"SMTP","client_ip":"0.0.0.0","username":"","message":"Serveur SMTP démarré sur le port 25"}
+{"timestamp":"2026-05-08 01:55:31","level":"INFO","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Nouvelle connexion"}
+{"timestamp":"2026-05-08 01:55:31","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"220 smtp.example.com Service Ready"}
+{"timestamp":"2026-05-08 01:55:35","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"telnet localhost 25"}
+{"timestamp":"2026-05-08 01:55:35","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"500 Command unrecognized"}
+{"timestamp":"2026-05-08 01:55:35","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"HELO localhost"}
+{"timestamp":"2026-05-08 01:55:35","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"250 Hello localhost"}
+{"timestamp":"2026-05-08 01:55:35","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"MAIL FROM:<alice@localhost>"}
+{"timestamp":"2026-05-08 01:55:35","level":"AUTH","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"alice","message":"SMTP AUTH OK (REST)"}
+{"timestamp":"2026-05-08 01:55:35","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"250 OK"}
+{"timestamp":"2026-05-08 01:55:35","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"RCPT TO:<bob@localhost>"}
+{"timestamp":"2026-05-08 01:55:35","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"250 OK"}
+{"timestamp":"2026-05-08 01:55:35","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"DATA"}
+{"timestamp":"2026-05-08 01:55:35","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"354 Start mail input; end with <CRLF>.<CRLF>"}
+{"timestamp":"2026-05-08 01:55:35","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Subject: Test MySQL"}
+{"timestamp":"2026-05-08 01:55:35","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":""}
+{"timestamp":"2026-05-08 01:55:35","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Message de test stocke en base."}
+{"timestamp":"2026-05-08 01:55:35","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"."}
+{"timestamp":"2026-05-08 01:55:35","level":"INFO","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"alice","message":"Email stocké via REST pour [bob]"}
+{"timestamp":"2026-05-08 01:55:35","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"250 OK: Message accepted for delivery"}
+{"timestamp":"2026-05-08 01:55:35","level":"CLIENT","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"QUIT"}
+{"timestamp":"2026-05-08 01:55:35","level":"SERVER","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"221 smtp.example.com Service closing transmission channel"}
+{"timestamp":"2026-05-08 01:55:35","level":"INFO","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"QUIT"}
+{"timestamp":"2026-05-08 01:55:35","level":"INFO","server":"SMTP","client_ip":"0:0:0:0:0:0:0:1","username":"","message":"Déconnexion"}
